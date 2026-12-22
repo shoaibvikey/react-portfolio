@@ -1,0 +1,208 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { profile, experience, projects, education, certifications, tools } from './content';
+import { Icon, TechIcon } from './Icons';
+import './styles.css';
+
+const navItems = [
+  ['experience', 'Experience'], ['projects', 'Projects'],
+  ['education', 'Education'], ['skills', 'Skills'],
+];
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const initials = profile.name.split(' ').filter(Boolean).slice(0, 2).map(part => part[0]).join('');
+  useEffect(() => {
+    function updateActive() {
+      let current = '';
+      for (const id of ['experience', 'projects', 'education', 'skills']) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= 150) current = id;
+      }
+      setActive(current);
+    }
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
+  }, []);
+  return <header className="site-header">
+    <div className="header-inner wrap">
+      <a className="brand" href="#top" onClick={() => setMenuOpen(false)} aria-label={profile.name + ' home'}>
+        <span className="brand-mark">{initials}</span><span className="brand-name">{profile.name}</span>
+      </a>
+      <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>
+        <Icon name={menuOpen ? 'close' : 'menu'} />
+      </button>
+      <nav id="main-nav" className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
+        {navItems.map(([id, label]) => <a key={id} href={'#' + id} className={active === id ? 'active' : ''} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>Contact <Icon name="diagonal" size={15}/></a>
+      </nav>
+    </div>
+  </header>;
+}
+
+function Hero() {
+  const portraitUrl = profile.photo && /^(https?:|data:)/.test(profile.photo)
+    ? profile.photo
+    : import.meta.env.BASE_URL + (profile.photo || 'portrait-placeholder.svg').replace(/^\/+/, '');
+  return <section className="hero wrap" id="top" aria-labelledby="hero-title">
+    <div className="hero-copy">
+      <div className="eyebrow"><span className="eyebrow-line"/> Personal portfolio</div>
+      <h1 id="hero-title">{profile.name}</h1>
+      <p className="hero-role">{profile.role}</p>
+      <p className="hero-summary">{profile.summary}</p>
+      <div className="hero-actions">
+        <a className="button primary" href="#projects">View projects <Icon name="arrow" size={18}/></a>
+        <a className="button secondary" href="#contact"><Icon name="mail" size={18}/> Get in touch</a>
+      </div>
+      <div className="featured-tools">
+        <p className="small-label">Technologies I use</p>
+        <div className="tech-list">{profile.featuredTools.map(name => <span className="tech-item" key={name}><TechIcon name={name} size={23}/><span>{name}</span></span>)}</div>
+      </div>
+    </div>
+    <figure className="portrait">
+      <img src={portraitUrl} alt={profile.photo ? 'Portrait of ' + profile.name : 'Illustrated portrait placeholder'} />
+      {!profile.photo && <figcaption>Portrait placeholder</figcaption>}
+    </figure>
+  </section>;
+}
+
+function SectionHeading({ icon, title, subtitle }) {
+  return <div className="section-heading">
+    <span className="section-icon"><Icon name={icon} size={22}/></span>
+    <div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
+  </div>;
+}
+
+function Tags({ items }) {
+  return <div className="tags">{items.map(item => <span key={item}>{item}</span>)}</div>;
+}
+
+function Experience() {
+  return <section id="experience" className="section band">
+    <div className="wrap">
+      <SectionHeading icon="briefcase" title="Experience" subtitle="A look at my professional journey."/>
+      <div className="experience-list">{experience.map((item, index) => <article className="experience-card" key={item.company + index}>
+        <div className="experience-main">
+          <h3>{item.role}</h3>
+          <p className="company">{item.company}</p>
+          <p className="card-description">{item.description}</p>
+          <Tags items={item.skills}/>
+        </div>
+        <div className="experience-meta"><span>{item.period}</span><span><Icon name="pin" size={15}/> {item.location}</span></div>
+      </article>)}</div>
+    </div>
+  </section>;
+}
+
+function ProjectArt({ type }) {
+  return <div className={'project-art ' + type} aria-hidden="true">
+    <div className="mock-window">
+      <div className="mock-bar"><i/><i/><i/><span/></div>
+      {type === 'board' ? <div className="mock-board">
+        {[0, 1, 2].map((n) => <div className="mock-column" key={n}><b/><div/><div/>{n !== 1 && <div/>}</div>)}
+      </div> : <div className="mock-chart">
+        <div className="mock-metrics"><i/><i/><i/></div>
+        <div className="chart-bars">{[35, 54, 44, 68, 58, 83, 72, 96, 79].map((height, i) => <i key={i} style={{height: height + '%'}}/>)}</div>
+      </div>}
+    </div>
+  </div>;
+}
+
+function ProjectDialog({ project, onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    const element = dialog.current;
+    element.showModal();
+    return () => { if (element.open) element.close(); };
+  }, []);
+  return <dialog ref={dialog} className="project-dialog" onClose={onClose} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+    <div className="dialog-content">
+      <button type="button" className="dialog-close" aria-label="Close project details" onClick={() => dialog.current.close()}><Icon name="close"/></button>
+      <p className="small-label">{project.category}</p>
+      <h2>{project.name}</h2>
+      <p>{project.detail}</p>
+      <Tags items={project.skills}/>
+      {project.url && <a className="button primary" href={project.url} target="_blank" rel="noreferrer">Visit project <Icon name="diagonal" size={17}/></a>}
+    </div>
+  </dialog>;
+}
+
+function Projects() {
+  const [selected, setSelected] = useState(null);
+  return <section id="projects" className="section">
+    <div className="wrap">
+      <SectionHeading icon="grid" title="Projects" subtitle="Selected work and side projects."/>
+      <div className="project-grid">{projects.map(project => <article className="project-card" key={project.name}>
+        <ProjectArt type={project.art}/>
+        <div className="project-body">
+          <p className="project-category">{project.category}</p>
+          <h3>{project.name}</h3>
+          <p className="card-description">{project.description}</p>
+          <Tags items={project.skills}/>
+          <button className="text-button" type="button" onClick={() => setSelected(project)}>Project details <Icon name="arrow" size={17}/></button>
+        </div>
+      </article>)}</div>
+      {selected && <ProjectDialog project={selected} onClose={() => setSelected(null)}/>}
+    </div>
+  </section>;
+}
+
+function Credentials() {
+  return <>
+    <section id="education" className="section band">
+      <div className="wrap">
+        <SectionHeading icon="education" title="Education"/>
+        <div className="credential-list">{education.map(item => <article className="credential-card" key={item.degree}>
+          <div><h3>{item.degree}</h3><p className="company">{item.institution}</p><p className="card-description">{item.detail}</p></div>
+          <span className="date-label">{item.period}</span>
+        </article>)}</div>
+      </div>
+    </section>
+    <section id="certifications" className="section">
+      <div className="wrap">
+        <SectionHeading icon="award" title="Certifications"/>
+        <div className="credential-list">{certifications.map(item => <article className="credential-card" key={item.name}>
+          <div><h3>{item.name}</h3><p className="company">{item.issuer}</p></div>
+          <span className="date-label">{item.year}</span>
+        </article>)}</div>
+      </div>
+    </section>
+  </>;
+}
+
+function Skills() {
+  return <section id="skills" className="section band">
+    <div className="wrap">
+      <SectionHeading icon="code" title="Tools & technologies" subtitle="The tools I use and how I use them."/>
+      <div className="skills-grid">{tools.map(tool => <article className="skill-card" key={tool.name}>
+        <span className="skill-icon"><TechIcon name={tool.name} size={25}/></span>
+        <div><h3>{tool.name}</h3><p>{tool.description}</p></div>
+      </article>)}</div>
+    </div>
+  </section>;
+}
+
+function Contact() {
+  return <footer id="contact" className="contact">
+    <div className="wrap">
+      <div className="contact-row">
+        <div><h2>Get in touch</h2><p>Have a project or opportunity in mind? Let’s connect.</p></div>
+        <a className="button primary" href={'mailto:' + profile.email}><Icon name="mail" size={18}/> Email me</a>
+      </div>
+      <div className="footer-line"><span>© {new Date().getFullYear()} {profile.name}</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>;
+}
+
+function App() {
+  useEffect(() => { document.title = profile.name + ' | Portfolio'; }, []);
+  return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main"><Hero/><Experience/><Projects/><Credentials/><Skills/></main><Contact/></>;
+}
+
+createRoot(document.getElementById('root')).render(<App/>);
