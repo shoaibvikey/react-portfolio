@@ -20,6 +20,9 @@ export function Icon({ name, size = 20, ...props }) {
 export function TechIcon({ name, size = 22 }) {
   let graphic;
   switch (name) {
+    case 'Java': graphic = <><g fill="none" strokeLinecap="round" strokeWidth="1.6"><path d="M13 2c-5 4 4 4 0 8m4-7c-3 3 3 4-1 7" stroke="#df6a38"/><path d="M4 14c0 5 3 7 8 7s8-3 8-7M4 14c4 2 12 2 16 0m0 1c4-1 4 4-1 4M3 23h17" stroke="#3478a5"/></g></>; break;
+    case 'Spring Boot': graphic = <><path d="M21 3C10 2 3 7 3 15c0 4 4 6 8 6 8 0 12-8 10-18Z" fill="#65a943"/><path d="M3 21c4-6 9-10 15-14" stroke="white" strokeWidth="1.6" fill="none" strokeLinecap="round"/></>; break;
+    case 'Hibernate': graphic = <><g fill="none" stroke="#9b8240" strokeWidth="1.7"><path d="m12 2 8 5v10l-8 5-8-5V7z"/><path d="m4 7 8 5 8-5m-8 5v10M8 5l8 5v7"/></g></>; break;
     case 'React': graphic = <g fill="none" stroke="#1689bd" strokeWidth="1.55"><ellipse cx="12" cy="12" rx="11" ry="4.2"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="#1689bd" stroke="none"/></g>; break;
     case 'JavaScript': graphic = <><rect x="2" y="2" width="20" height="20" rx="2" fill="#f4cb39"/><text x="20" y="18.5" textAnchor="end" fill="#332b0e" fontSize="11" fontWeight="800" fontFamily="Arial">JS</text></>; break;
     case 'TypeScript': graphic = <><rect x="2" y="2" width="20" height="20" rx="2" fill="#3178c6"/><text x="20" y="18.5" textAnchor="end" fill="white" fontSize="11" fontWeight="800" fontFamily="Arial">TS</text></>; break;

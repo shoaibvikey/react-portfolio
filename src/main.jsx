@@ -79,6 +79,10 @@ function SectionHeading({ icon, title, subtitle }) {
   </div>;
 }
 
+function EmptySection({ children }) {
+  return <p className="empty-section">{children}</p>;
+}
+
 function Tags({ items }) {
   return <div className="tags">{items.map(item => <span key={item}>{item}</span>)}</div>;
 }
@@ -87,6 +91,7 @@ function Experience() {
   return <section id="experience" className="section band">
     <div className="wrap">
       <SectionHeading icon="briefcase" title="Experience" subtitle="A look at my professional journey."/>
+      {experience.length === 0 && <EmptySection>Experience details coming soon.</EmptySection>}
       <div className="experience-list">{experience.map((item, index) => <article className="experience-card" key={item.company + index}>
         <div className="experience-main">
           <h3>{item.role}</h3>
@@ -138,6 +143,7 @@ function Projects() {
   return <section id="projects" className="section">
     <div className="wrap">
       <SectionHeading icon="grid" title="Projects" subtitle="Selected work and side projects."/>
+      {projects.length === 0 && <EmptySection>Project details coming soon.</EmptySection>}
       <div className="project-grid">{projects.map(project => <article className="project-card" key={project.name}>
         <ProjectArt type={project.art}/>
         <div className="project-body">
@@ -158,6 +164,7 @@ function Credentials() {
     <section id="education" className="section band">
       <div className="wrap">
         <SectionHeading icon="education" title="Education"/>
+        {education.length === 0 && <EmptySection>Education details coming soon.</EmptySection>}
         <div className="credential-list">{education.map(item => <article className="credential-card" key={item.degree}>
           <div><h3>{item.degree}</h3><p className="company">{item.institution}</p><p className="card-description">{item.detail}</p></div>
           <span className="date-label">{item.period}</span>
@@ -167,6 +174,7 @@ function Credentials() {
     <section id="certifications" className="section">
       <div className="wrap">
         <SectionHeading icon="award" title="Certifications"/>
+        {certifications.length === 0 && <EmptySection>Certification details coming soon.</EmptySection>}
         <div className="credential-list">{certifications.map(item => <article className="credential-card" key={item.name}>
           <div><h3>{item.name}</h3><p className="company">{item.issuer}</p></div>
           <span className="date-label">{item.year}</span>
@@ -192,8 +200,8 @@ function Contact() {
   return <footer id="contact" className="contact">
     <div className="wrap">
       <div className="contact-row">
-        <div><h2>Get in touch</h2><p>Have a project or opportunity in mind? Let’s connect.</p></div>
-        <a className="button primary" href={'mailto:' + profile.email}><Icon name="mail" size={18}/> Email me</a>
+        <div><h2>Get in touch</h2><p>{profile.email ? 'Have a project or opportunity in mind? Let’s connect.' : 'Contact details coming soon.'}</p></div>
+        {profile.email && <a className="button primary" href={'mailto:' + profile.email}><Icon name="mail" size={18}/> Email me</a>}
       </div>
       <div className="footer-line"><span>© {new Date().getFullYear()} {profile.name}</span><a href="#top">Back to top ↑</a></div>
     </div>

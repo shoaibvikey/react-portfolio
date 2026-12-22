@@ -147,3 +147,5 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 680; letter-spacing: -.035e
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+.empty-section { color: var(--muted); font-size: 15px; line-height: 1.6; }
