@@ -51,24 +51,30 @@ function Hero() {
     ? profile.photo
     : import.meta.env.BASE_URL + (profile.photo || 'portrait-placeholder.svg').replace(/^\/+/, '');
   return <section className="hero wrap" id="top" aria-labelledby="hero-title">
-    <div className="hero-copy">
-      <div className="eyebrow"><span className="eyebrow-line"/> Personal portfolio</div>
-      <h1 id="hero-title">{profile.name}</h1>
+    <div className="hero-intro">
+      <p className="hero-greeting">Hi, I’m</p>
+      <h1 id="hero-title">{profile.name}<span className="name-dot">.</span></h1>
       <p className="hero-role">{profile.role}</p>
-      <p className="hero-summary">{profile.summary}</p>
-      <div className="hero-actions">
-        <a className="button primary" href="#projects">View projects <Icon name="arrow" size={18}/></a>
-        <a className="button secondary" href="#contact"><Icon name="mail" size={18}/> Get in touch</a>
-      </div>
+      <svg className="hero-arrow" viewBox="0 0 140 75" fill="none" aria-hidden="true">
+        <path d="M135 17C97-13 71 68 29 61 15 59 9 46 9 29" stroke="currentColor" strokeWidth="1.8" strokeDasharray="5 6" strokeLinecap="round"/>
+        <path d="m3 36 6-8 7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
       <div className="featured-tools">
         <p className="small-label">Technologies I use</p>
         <div className="tech-list">{profile.featuredTools.map(name => <span className="tech-item" key={name}><TechIcon name={name} size={23}/><span>{name}</span></span>)}</div>
       </div>
     </div>
-    <figure className="portrait">
+    <figure className={'hero-portrait' + (profile.photo ? ' has-photo' : '')}>
       <img src={portraitUrl} alt={profile.photo ? 'Portrait of ' + profile.name : 'Illustrated portrait placeholder'} />
       {!profile.photo && <figcaption>Portrait placeholder</figcaption>}
     </figure>
+    <div className="hero-aside">
+      <p className="hero-summary">{profile.summary}</p>
+      <div className="hero-actions">
+        <a className="button primary" href="#projects">View projects <Icon name="arrow" size={18}/></a>
+        <a className="button secondary" href="#contact">Get in touch</a>
+      </div>
+    </div>
   </section>;
 }
 
