@@ -109,42 +109,22 @@ function BinaryField() {
   return <canvas ref={canvasRef} className="binary-field" aria-hidden="true"/>;
 }
 
-function TechnologyOrbit() {
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReducedMotion(preference.matches);
-    preference.addEventListener('change', update);
-    return () => preference.removeEventListener('change', update);
-  }, []);
-  const path = 'M200 16 A184 184 0 1 1 200 384 A184 184 0 1 1 200 16';
-  return <svg className="portrait-orbit" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-    <path className="orbit-dots" d={path} stroke="currentColor" strokeWidth="2" strokeDasharray="1 8" strokeLinecap="round"/>
-    {profile.featuredTools.map((name, index) => {
-      const angle = -Math.PI / 2 + index * 2 * Math.PI / profile.featuredTools.length;
-      const position = 'translate(' + (200 + 184 * Math.cos(angle)) + ' ' + (200 + 184 * Math.sin(angle)) + ')';
-      return <g key={name} transform={reducedMotion ? position : undefined}>
-        {!reducedMotion && <animateMotion dur="32s" begin={(-32 * index / profile.featuredTools.length) + 's'} repeatCount="indefinite" path={path}/>}
-        <circle r="15" fill="white" stroke="#bad1f2" strokeWidth="1.3"/>
-        <g transform="translate(-9 -9)"><TechIcon name={name} size={18}/></g>
-      </g>;
-    })}
+function CompanyArrow() {
+  return <svg className="company-arrow" viewBox="0 0 72 32" fill="none" aria-hidden="true">
+    <path d="M69 7C48 6 34 26 7 17" stroke="currentColor" strokeWidth="2" strokeDasharray="2 5" strokeLinecap="round"/>
+    <path d="m15 12-9 5 8 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>;
 }
 
 function CareerPath() {
   return <div className="career-path" aria-label="Professional journey">
     <div className="career-stop">
-      <p>Java Developer at</p>
+      <CompanyArrow/>
+      <p>Currently working at</p>
       <img className="company-logo coforge-logo" src={import.meta.env.BASE_URL + 'coforge.svg'} alt="Coforge"/>
     </div>
-    <svg className="career-connector" viewBox="0 0 60 50" fill="none" aria-hidden="true">
-      <path className="career-dots" d="M8 3C51 5 48 29 23 42" stroke="currentColor" strokeWidth="2" strokeDasharray="2 5" strokeLinecap="round"/>
-      <path d="m26 34-4 9 10-1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
     <div className="career-stop">
+      <CompanyArrow/>
       <p>Previously interned at</p>
       <img className="company-logo infosys-logo" src={import.meta.env.BASE_URL + 'infosys.svg'} alt="Infosys"/>
     </div>
@@ -160,17 +140,12 @@ function Hero() {
       <p className="hero-greeting">Hi, I’m</p>
       <h1 id="hero-title">{profile.name}<span className="name-dot">.</span></h1>
       <p className="hero-role">{profile.role}</p>
-      <svg className="hero-arrow" viewBox="0 0 140 75" fill="none" aria-hidden="true">
-        <path className="career-dots" d="M5 54C39 75 66 3 127 20" stroke="currentColor" strokeWidth="1.8" strokeDasharray="2 6" strokeLinecap="round"/>
-        <path d="m120 13 9 8-11 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
       <div className="featured-tools">
         <p className="small-label">Technologies I use</p>
         <div className="tech-list">{profile.featuredTools.map(name => <span className="tech-item" key={name}><TechIcon name={name} size={23}/><span>{name}</span></span>)}</div>
       </div>
     </div>
     <figure className={'hero-portrait' + (profile.photo ? ' has-photo' : '')}>
-      <TechnologyOrbit/>
       {profile.photo && <svg className="portrait-clip-defs" width="0" height="0" aria-hidden="true">
         <defs><clipPath id="portrait-cutout" clipPathUnits="objectBoundingBox">
           <path d="M0 0H1V.57C1 .82 .76 1 .5 1C.24 1 0 .82 0 .57Z"/>
