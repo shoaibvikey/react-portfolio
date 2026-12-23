@@ -12,9 +12,11 @@ const navItems = [
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState('');
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 12);
   const initials = profile.name.split(' ').filter(Boolean).slice(0, 2).map(part => part[0]).join('');
   useEffect(() => {
     function updateActive() {
+      setScrolled(window.scrollY > 12);
       let current = '';
       for (const id of ['experience', 'projects', 'education', 'skills']) {
         const section = document.getElementById(id);
@@ -30,7 +32,7 @@ function Header() {
       window.removeEventListener('resize', updateActive);
     };
   }, []);
-  return <header className="site-header">
+  return <header className={scrolled ? "site-header scrolled" : "site-header"}>
     <div className="header-inner wrap">
       <a className="brand" href="#top" onClick={() => setMenuOpen(false)} aria-label={profile.name + ' home'}>
         <span className="brand-mark">{initials}</span><span className="brand-name">{profile.name}</span>
@@ -137,7 +139,6 @@ function Hero() {
     ? profile.photo
     : import.meta.env.BASE_URL + (profile.photo || 'portrait-placeholder.svg').replace(/^\/+/, '');
   return <section className="hero wrap" id="top" aria-labelledby="hero-title">
-    <BinaryField/>
     <div className="hero-intro">
       <p className="hero-greeting">Hi, I’m</p>
       <h1 id="hero-title">{profile.name}<span className="name-dot">.</span></h1>
@@ -318,7 +319,7 @@ function Contact() {
 
 function App() {
   useEffect(() => { document.title = profile.name + ' | Portfolio'; }, []);
-  return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main"><Hero/><Experience/><Projects/><Credentials/><Skills/></main><Contact/></>;
+  return <><BinaryField/><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main"><Hero/><Experience/><Projects/><Credentials/><Skills/></main><Contact/></>;
 }
 
 createRoot(document.getElementById('root')).render(<App/>);
