@@ -134,6 +134,23 @@ function TechnologyOrbit() {
   </svg>;
 }
 
+function CareerPath() {
+  return <div className="career-path" aria-label="Professional journey">
+    <div className="career-stop">
+      <p>Java Developer at</p>
+      <img className="company-logo coforge-logo" src={import.meta.env.BASE_URL + 'coforge.svg'} alt="Coforge"/>
+    </div>
+    <svg className="career-connector" viewBox="0 0 60 50" fill="none" aria-hidden="true">
+      <path className="career-dots" d="M8 3C51 5 48 29 23 42" stroke="currentColor" strokeWidth="2" strokeDasharray="2 5" strokeLinecap="round"/>
+      <path d="m26 34-4 9 10-1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+    <div className="career-stop">
+      <p>Previously interned at</p>
+      <img className="company-logo infosys-logo" src={import.meta.env.BASE_URL + 'infosys.svg'} alt="Infosys"/>
+    </div>
+  </div>;
+}
+
 function Hero() {
   const portraitUrl = profile.photo && /^(https?:|data:)/.test(profile.photo)
     ? profile.photo
@@ -144,8 +161,8 @@ function Hero() {
       <h1 id="hero-title">{profile.name}<span className="name-dot">.</span></h1>
       <p className="hero-role">{profile.role}</p>
       <svg className="hero-arrow" viewBox="0 0 140 75" fill="none" aria-hidden="true">
-        <path d="M135 17C97-13 71 68 29 61 15 59 9 46 9 29" stroke="currentColor" strokeWidth="1.8" strokeDasharray="5 6" strokeLinecap="round"/>
-        <path d="m3 36 6-8 7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <path className="career-dots" d="M5 54C39 75 66 3 127 20" stroke="currentColor" strokeWidth="1.8" strokeDasharray="2 6" strokeLinecap="round"/>
+        <path d="m120 13 9 8-11 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
       <div className="featured-tools">
         <p className="small-label">Technologies I use</p>
@@ -163,7 +180,8 @@ function Hero() {
       {!profile.photo && <figcaption>Portrait placeholder</figcaption>}
     </figure>
     <div className="hero-aside">
-      <p className="hero-summary">{profile.summary}</p>
+      <CareerPath/>
+      <p className="career-focus">Focused on Spring Boot, Hibernate and scalable backend systems.</p>
       <div className="hero-actions">
         <a className="button primary" href="#projects">View projects <Icon name="arrow" size={18}/></a>
         <a className="button secondary" href="#contact">Get in touch</a>
