@@ -229,3 +229,7 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 680; letter-spacing: -.035e
   clip-path: url(#portrait-cutout);
 }
 .portrait-clip-defs { position: absolute; pointer-events: none; }
+
+.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.concepts { margin-top: 26px; }

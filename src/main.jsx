@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { profile, experience, projects, education, certifications, tools } from './content';
+import { profile, experience, projects, education, certifications, tools, concepts } from './content';
 import { Icon, TechIcon } from './Icons';
 import './styles.css';
 
@@ -203,6 +203,7 @@ function Skills() {
         <span className="skill-icon"><TechIcon name={tool.name} size={25}/></span>
         <div><h3>{tool.name}</h3><p>{tool.description}</p></div>
       </article>)}</div>
+      <div className="concepts"><h3>Computer science concepts</h3><Tags items={concepts}/></div>
     </div>
   </section>;
 }
@@ -214,7 +215,11 @@ function Contact() {
         <div><h2>Get in touch</h2><p>{profile.email ? 'Have a project or opportunity in mind? Let’s connect.' : 'Contact details coming soon.'}</p></div>
         {profile.email && <a className="button primary" href={'mailto:' + profile.email}><Icon name="mail" size={18}/> Email me</a>}
       </div>
-      <div className="footer-line"><span>© {new Date().getFullYear()} {profile.name}</span><a href="#top">Back to top ↑</a></div>
+      <div className="footer-line"><span>© {new Date().getFullYear()} {profile.name}</span><div className="footer-links">
+        {profile.github && <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>}
+        {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+        <a href="#top">Back to top ↑</a>
+      </div></div>
     </div>
   </footer>;
 }
