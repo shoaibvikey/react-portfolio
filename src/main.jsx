@@ -65,6 +65,12 @@ function Hero() {
       </div>
     </div>
     <figure className={'hero-portrait' + (profile.photo ? ' has-photo' : '')}>
+      <svg className="portrait-orbit" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <circle cx="200" cy="200" r="174" stroke="currentColor" strokeWidth="1" strokeDasharray="3 8"/>
+        <circle cx="200" cy="26" r="5" fill="currentColor"/>
+        <circle cx="351" cy="286" r="4" fill="currentColor"/>
+        <circle cx="49" cy="286" r="3" fill="currentColor"/>
+      </svg>
       {profile.photo && <svg className="portrait-clip-defs" width="0" height="0" aria-hidden="true">
         <defs><clipPath id="portrait-cutout" clipPathUnits="objectBoundingBox">
           <path d="M0 0H1V.57C1 .82 .76 1 .5 1C.24 1 0 .82 0 .57Z"/>
@@ -80,6 +86,10 @@ function Hero() {
         <a className="button secondary" href="#contact">Get in touch</a>
       </div>
     </div>
+    <a className="hero-scroll" href="#experience">
+      <span className="scroll-mouse" aria-hidden="true"><i/></span>
+      Scroll to explore
+    </a>
   </section>;
 }
 
