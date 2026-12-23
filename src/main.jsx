@@ -65,6 +65,11 @@ function Hero() {
       </div>
     </div>
     <figure className={'hero-portrait' + (profile.photo ? ' has-photo' : '')}>
+      {profile.photo && <svg className="portrait-clip-defs" width="0" height="0" aria-hidden="true">
+        <defs><clipPath id="portrait-cutout" clipPathUnits="objectBoundingBox">
+          <path d="M0 0H1V.57C1 .82 .76 1 .5 1C.24 1 0 .82 0 .57Z"/>
+        </clipPath></defs>
+      </svg>}
       <img src={portraitUrl} alt={profile.photo ? 'Portrait of ' + profile.name : 'Illustrated portrait placeholder'} />
       {!profile.photo && <figcaption>Portrait placeholder</figcaption>}
     </figure>

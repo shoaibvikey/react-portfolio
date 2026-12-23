@@ -4,7 +4,7 @@ export const profile = {
   role: 'Java Full Stack Developer',
   summary: 'I build full-stack web applications using Java, Spring Boot, Hibernate, and React.',
   // Put your photo in public/ and set this to '/portrait.jpg'.
-  photo: '',
+  photo: '/portrait.webp',
   email: '',
   featuredTools: ['Java', 'Spring Boot', 'Hibernate', 'React'],
 };
