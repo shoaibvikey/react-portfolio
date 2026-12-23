@@ -366,3 +366,11 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 680; letter-spacing: -.035e
 @media (prefers-reduced-motion: reduce) {
   .orbit-dots { animation: none; }
 }
+
+/* Subtle binary texture across the hero. */
+.hero.wrap {
+  background-color: #fafbfc;
+  background-image: linear-gradient(90deg, #fafbfc55, #fafbfc99 50%, #fafbfc55), url('../public/binary-pattern.svg');
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 230px 108px;
+}
