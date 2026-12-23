@@ -46,6 +46,67 @@ function Header() {
   </header>;
 }
 
+function BinaryField() {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let digits = [];
+    let width = 0;
+    let height = 0;
+    let timer;
+    function draw() {
+      context.clearRect(0, 0, width, height);
+      context.font = '12px monospace';
+      context.fillStyle = '#8792a1';
+      for (const digit of digits) context.fillText(digit.value, digit.x, digit.y);
+    }
+    function resize() {
+      const bounds = canvas.getBoundingClientRect();
+      width = bounds.width;
+      height = bounds.height;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      digits = [];
+      for (let row = 0, y = 18; y < height + 12; row++, y += 28) {
+        for (let x = row % 2 ? 24 : 0; x < width; x += 70) {
+          for (let column = 0; column < 6; column++) {
+            digits.push({ x: x + column * 9, y, value: String((row + column) % 2) });
+          }
+        }
+      }
+      draw();
+    }
+    function animate() {
+      if (preference.matches || document.hidden || !digits.length) return;
+      for (let i = 0; i < Math.max(1, digits.length * .04); i++) {
+        const digit = digits[Math.floor(Math.random() * digits.length)];
+        digit.value = digit.value === '0' ? '1' : '0';
+      }
+      draw();
+    }
+    function configure() {
+      window.clearInterval(timer);
+      if (!preference.matches) timer = window.setInterval(animate, 800);
+    }
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    resize();
+    configure();
+    preference.addEventListener('change', configure);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+      preference.removeEventListener('change', configure);
+    };
+  }, []);
+  return <canvas ref={canvasRef} className="binary-field" aria-hidden="true"/>;
+}
+
 function TechnologyOrbit() {
   const [reducedMotion, setReducedMotion] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -76,6 +137,7 @@ function Hero() {
     ? profile.photo
     : import.meta.env.BASE_URL + (profile.photo || 'portrait-placeholder.svg').replace(/^\/+/, '');
   return <section className="hero wrap" id="top" aria-labelledby="hero-title">
+    <BinaryField/>
     <div className="hero-intro">
       <p className="hero-greeting">Hi, I’m</p>
       <h1 id="hero-title">{profile.name}<span className="name-dot">.</span></h1>
@@ -217,8 +279,8 @@ function Credentials() {
         <SectionHeading icon="award" title="Certifications"/>
         {certifications.length === 0 && <EmptySection>Certification details coming soon.</EmptySection>}
         <div className="credential-list">{certifications.map(item => <article className="credential-card" key={item.name}>
-          <div><h3>{item.name}</h3><p className="company">{item.issuer}</p></div>
-          <span className="date-label">{item.year}</span>
+          <div><h3>{item.name}</h3>{item.issuer && <p className="company">{item.issuer}</p>}</div>
+          {item.year && <span className="date-label">{item.year}</span>}
         </article>)}</div>
       </div>
     </section>

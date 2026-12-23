@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Shoaib Akhtar',
   role: 'Java Full Stack Developer',
-  summary: 'I build web applications with Java, Spring Boot, Hibernate, and React, with additional experience developing native iOS apps.',
+  summary: 'I’m a Java developer at Coforge, focused on Spring Boot, Hibernate, and scalable backend systems, with experience in React and native iOS development.',
   photo: '/portrait-shirt.webp',
   email: 'shoaibakhtarvikey@gmail.com',
   github: 'https://github.com/shoaibvikey',
@@ -11,6 +11,14 @@ export const profile = {
 };
 
 export const experience = [
+  {
+    role: 'Java Developer',
+    company: 'Coforge',
+    period: 'December 2025 – Present',
+    location: 'Noida, Uttar Pradesh',
+    description: 'Working on enterprise Java development, with a focus on scalable backend architecture and data persistence.',
+    skills: ['Java', 'Spring Boot', 'Hibernate', 'Microservices', 'REST APIs'],
+  },
   {
     role: 'Software Engineer Intern',
     company: 'Infosys',
@@ -27,9 +35,33 @@ export const experience = [
     description: 'Built a gaming community app using UIKit and Firebase and presented a financial literacy app concept to Apple and Infosys executives. Selected among the top 100 students from 800+ applicants.',
     skills: ['Swift', 'UIKit', 'Firebase'],
   },
+  {
+    role: 'Social Media Head',
+    company: 'Institution’s Innovation Council, Galgotias University',
+    period: 'September 2022 – March 2023',
+    location: 'Greater Noida',
+    description: 'Led content creators, managed event coverage, and used analytics to refine campaigns. Reported a 60% increase in online visibility and a 50% increase in user interactions.',
+    skills: ['Leadership', 'Content strategy', 'Analytics'],
+  },
+  {
+    role: 'Club Member – Online Promotions',
+    company: 'Galgotias University Student Council',
+    period: 'October 2021 – August 2022',
+    location: 'Greater Noida',
+    description: 'Supported online promotions for the university student council.',
+    skills: ['Online promotions'],
+  },
 ];
 
 export const projects = [
+  {
+    name: 'iSpace',
+    category: 'Offline password manager',
+    description: 'A secure, offline password manager.',
+    skills: [],
+    detail: 'Designed as an offline tool for managing passwords securely.',
+    art: 'board',
+  },
   {
     name: 'iHospital',
     category: 'Infosys Internship Project',
@@ -57,13 +89,24 @@ export const projects = [
 ];
 
 export const education = [
-  { degree: 'Bachelor of Technology in Computer Science', institution: 'Galgotias University', period: 'Expected June 2025', detail: 'CGPA 8.00 / 10.00 · Greater Noida, Uttar Pradesh' },
+  { degree: 'Bachelor of Technology in Computer Science', institution: 'Galgotias University', period: 'October 2021 – June 2025', detail: 'CGPA 8.00 / 10.00 · Greater Noida, Uttar Pradesh' },
   { degree: 'Secondary Education (CBSE)', institution: 'Escorts World School', period: 'April 2016 – April 2020', detail: 'Central Board of Secondary Education · Kanpur, Uttar Pradesh' },
 ];
 
-export const certifications = [];
+export const certifications = [
+  { name: 'Recognising influence' },
+  { name: 'TCS iON Career Edge – Young Professional' },
+  { name: 'iOS Application Development Internship' },
+  { name: 'Speaking clearly and effectively' },
+  { name: 'Skills Builder – Listening' },
+];
 
 export const tools = [
+  { name: 'AngularJS', description: 'Building structured web application interfaces.' },
+  { name: 'HQL', description: 'Querying persistent Java entities with Hibernate.' },
+  { name: 'Spring MVC', description: 'Organizing web request handling in Java applications.' },
+  { name: 'Microservices', description: 'Designing services around individual application capabilities.' },
+  { name: 'Express', description: 'Building HTTP services with Node.js.' },
   { name: 'Java', description: 'Developing backend application logic.' },
   { name: 'Spring Boot', description: 'Building and running Java web services.' },
   { name: 'Hibernate', description: 'Mapping Java objects to relational database records.' },
