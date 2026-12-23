@@ -46,6 +46,31 @@ function Header() {
   </header>;
 }
 
+function TechnologyOrbit() {
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(preference.matches);
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
+  const path = 'M200 16 A184 184 0 1 1 200 384 A184 184 0 1 1 200 16';
+  return <svg className="portrait-orbit" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <path className="orbit-dots" d={path} stroke="currentColor" strokeWidth="2" strokeDasharray="1 8" strokeLinecap="round"/>
+    {profile.featuredTools.map((name, index) => {
+      const angle = -Math.PI / 2 + index * 2 * Math.PI / profile.featuredTools.length;
+      const position = 'translate(' + (200 + 184 * Math.cos(angle)) + ' ' + (200 + 184 * Math.sin(angle)) + ')';
+      return <g key={name} transform={reducedMotion ? position : undefined}>
+        {!reducedMotion && <animateMotion dur="32s" begin={(-32 * index / profile.featuredTools.length) + 's'} repeatCount="indefinite" path={path}/>}
+        <circle r="15" fill="white" stroke="#bad1f2" strokeWidth="1.3"/>
+        <g transform="translate(-9 -9)"><TechIcon name={name} size={18}/></g>
+      </g>;
+    })}
+  </svg>;
+}
+
 function Hero() {
   const portraitUrl = profile.photo && /^(https?:|data:)/.test(profile.photo)
     ? profile.photo
@@ -65,12 +90,7 @@ function Hero() {
       </div>
     </div>
     <figure className={'hero-portrait' + (profile.photo ? ' has-photo' : '')}>
-      <svg className="portrait-orbit" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <circle cx="200" cy="200" r="174" stroke="currentColor" strokeWidth="1" strokeDasharray="3 8"/>
-        <circle cx="200" cy="26" r="5" fill="currentColor"/>
-        <circle cx="351" cy="286" r="4" fill="currentColor"/>
-        <circle cx="49" cy="286" r="3" fill="currentColor"/>
-      </svg>
+      <TechnologyOrbit/>
       {profile.photo && <svg className="portrait-clip-defs" width="0" height="0" aria-hidden="true">
         <defs><clipPath id="portrait-cutout" clipPathUnits="objectBoundingBox">
           <path d="M0 0H1V.57C1 .82 .76 1 .5 1C.24 1 0 .82 0 .57Z"/>
